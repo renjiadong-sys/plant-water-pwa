@@ -1118,6 +1118,7 @@
     };
 
     // 思考模式与 JSON 输出可以共存；思考模式下 temperature 无效，因而不传
+    // 历史里的 assistant 消息必须是 JSON 串：json_object 模式下混入纯文本，接口会返回全空白内容
     const payload = {
       model: AI_MODEL,
       response_format: { type: 'json_object' },
@@ -1125,7 +1126,9 @@
       messages: [
         { role: 'system', content: aiSystemPrompt() },
         { role: 'user', content: '当前植物数据：' + JSON.stringify(aiContext()) },
-        ...aiHistory,
+        ...aiHistory.map(m => m.role === 'assistant'
+          ? { role: 'assistant', content: JSON.stringify({ reply: m.content, actions: [] }) }
+          : m),
         { role: 'user', content: text }
       ]
     };
