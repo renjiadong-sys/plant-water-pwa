@@ -1156,14 +1156,21 @@
     }
 
     let parsed = null;
+    let rawContent = '';
     try {
       const data = await res.json();
-      parsed = JSON.parse(data.choices[0].message.content);
+      rawContent = data.choices?.[0]?.message?.content || '';
+      const cleaned = rawContent.replace(/^```(?:json)?\s*|\s*```$/gi, '').trim();
+      const start = cleaned.indexOf('{');
+      const end = cleaned.lastIndexOf('}');
+      parsed = JSON.parse(start >= 0 && end > start ? cleaned.slice(start, end + 1) : cleaned);
     } catch {
       parsed = null;
     }
     if (!parsed || typeof parsed.reply !== 'string') {
-      bubble.textContent = '模型返回的内容看不懂，换个说法再试。';
+      bubble.textContent = rawContent
+        ? '模型返回了无法识别的内容：\n' + rawContent
+        : '模型没有返回可显示的内容，请稍后重试。';
       bubble.classList.add('err');
       finish();
       return;
