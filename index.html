@@ -863,7 +863,7 @@
   /* ============ AI 助手：数据交给模型，操作清单确认后才落库 ============ */
   const AI_ENDPOINT = 'https://api.deepseek.com/chat/completions';
   // DeepSeek 的接口是无状态的，服务端不保存会话，历史每轮由前端带上去
-  const AI_MODEL = 'deepseek-v4-flash';
+  const AI_MODEL = 'deepseek-flash';
   const AI_SETTINGS_FIELD = 'plantWater.aiSettings.v1';
   const AI_HISTORY_FIELD = 'plantWater.aiHistory.v1';
   const AI_LEGACY_KEY_FIELD = 'plantWater.aiKey.v1';
@@ -1157,9 +1157,13 @@
 
     let parsed = null;
     let rawContent = '';
+    let finishReason = '';
     try {
       const data = await res.json();
-      rawContent = data.choices?.[0]?.message?.content || '';
+      const choice = data.choices?.[0];
+      finishReason = choice?.finish_reason || '';
+      const c = choice?.message?.content;
+      rawContent = typeof c === 'string' ? c : (c == null ? '' : JSON.stringify(c));
       const cleaned = rawContent.replace(/^```(?:json)?\s*|\s*```$/gi, '').trim();
       const start = cleaned.indexOf('{');
       const end = cleaned.lastIndexOf('}');
@@ -1168,9 +1172,10 @@
       parsed = null;
     }
     if (!parsed || typeof parsed.reply !== 'string') {
-      bubble.textContent = rawContent
-        ? '模型返回了无法识别的内容：\n' + rawContent
-        : '模型没有返回可显示的内容，请稍后重试。';
+      const shown = rawContent.trim();
+      bubble.textContent = shown
+        ? '模型返回了无法识别的内容：\n' + shown
+        : '模型没有返回内容（finish_reason: ' + finishReason + '），请重试。';
       bubble.classList.add('err');
       finish();
       return;
