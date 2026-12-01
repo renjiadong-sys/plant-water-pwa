@@ -143,6 +143,34 @@
   .water:active{ transform:scale(.985); }
   .water.done{ background:var(--green-soft); color:var(--green); }
 
+  /* 浇水成功：水波从按钮位置扩散，天数归零时弹入，卡片泛一下绿 */
+  .card.just-watered{ animation:cardFlush .6s ease-out; }
+  .card.just-watered::after{
+    content:""; position:absolute; left:50%; bottom:10px;
+    width:120px; height:120px; margin:0 0 -60px -60px; border-radius:50%;
+    background:radial-gradient(circle, rgba(47,125,59,.4), rgba(47,125,59,0) 70%);
+    animation:ripple .6s ease-out forwards; pointer-events:none;
+  }
+  .card.just-watered .days .num{ animation:numPop .5s cubic-bezier(.2,.9,.2,1); }
+  .card.just-watered .days .unit{ animation:fadeUp .45s ease-out; }
+  .card.just-watered .water.done{ animation:doneFill .6s ease-out; }
+  @keyframes cardFlush{ from{ background:#e8f3ec; } to{ background:var(--card); } }
+  @keyframes ripple{ from{ transform:scale(.35); opacity:.85; } to{ transform:scale(1.7); opacity:0; } }
+  @keyframes numPop{
+    0%{ transform:scale(1.5); opacity:0; }
+    60%{ transform:scale(.96); opacity:1; }
+    100%{ transform:scale(1); }
+  }
+  @keyframes fadeUp{ from{ transform:translateY(4px); opacity:0; } to{ transform:none; opacity:1; } }
+  @keyframes doneFill{ from{ background:var(--accent); color:#fff; } to{ background:var(--green-soft); color:var(--green); } }
+  @media (prefers-reduced-motion: reduce){
+    .card.just-watered,
+    .card.just-watered::after,
+    .card.just-watered .days .num,
+    .card.just-watered .days .unit,
+    .card.just-watered .water.done{ animation:none; }
+  }
+
   .undo{
     flex:none; width:48px; height:40px; padding:0;
     border:1px solid var(--line); border-radius:12px;
@@ -519,6 +547,7 @@
   const toolbarEl = document.getElementById('toolbar');
   const dueBar = document.getElementById('dueBar');
   let menuOpenId = null;
+  let justWateredId = null;   // 本次渲染后要播放浇水动效的卡片
   let dueOnly = false;   // 只看该浇水的植物
 
   // 未浇水天数；从未浇过视为最需要浇
@@ -590,7 +619,7 @@
     const avg = avgInterval(p);
     const due = needsWater(p);
     return `
-      <article class="card ${level}${due ? ' due' : ''}${menuOpenId === p.id ? ' open' : ''}" data-id="${p.id}">
+      <article class="card ${level}${due ? ' due' : ''}${menuOpenId === p.id ? ' open' : ''}${justWateredId === p.id ? ' just-watered' : ''}" data-id="${p.id}">
         <div class="row">
           <h2 class="name">${esc(p.name)}</h2>
           <button class="more" data-act="menu" aria-label="更多操作">···</button>
@@ -635,8 +664,10 @@
     if (!p.history.includes(today)) p.history.unshift(today);
     p.history = p.history.slice(0, 60);
     p.lastWateredAt = today;
+    justWateredId = id;
     save();
     render();
+    justWateredId = null;
     if (navigator.vibrate) navigator.vibrate(10);
   }
 
