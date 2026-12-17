@@ -361,13 +361,99 @@
     border:1px solid var(--line); border-radius:10px;
     background:#fff; color:var(--muted); font-size:13px; font-family:inherit; cursor:pointer;
   }
+  /* ---------- 清新植物主题 ---------- */
+  :root{
+    --bg:#f5f6ef; --card:#fffefa; --ink:#24372b; --muted:#819087; --line:#e7e9df;
+    --green:#477a52; --green-soft:#e8f0e5; --amber:#a87532; --amber-soft:#f7efdf;
+    --red:#b95f52; --red-soft:#f8eae6; --radius:22px;
+  }
+  body{
+    max-width:760px; margin:0 auto;
+    padding:calc(22px + env(safe-area-inset-top)) 20px calc(104px + env(safe-area-inset-bottom));
+    background:radial-gradient(ellipse at 96% 0%, rgba(210,224,196,.52), transparent 32%),var(--bg);
+  }
+  header{ align-items:center; padding:7px 2px 22px; }
+  .brand-copy{ min-width:0; }
+  .eyebrow{ display:block; margin-bottom:6px; color:#80927f; font-size:9px; font-weight:700; letter-spacing:2px; }
+  h1{ font-size:27px; line-height:1.1; letter-spacing:.2px; }
+  .brand-copy p{ margin:6px 0 0; color:var(--muted); font-size:12px; letter-spacing:.3px; }
+  .head-right{ align-items:center; gap:9px; }
+  #summary{ padding:7px 11px; border-radius:999px; background:rgba(255,254,250,.8); color:#607363; font-size:11px; }
+  #backupBtn{ padding:7px 10px; border:1px solid rgba(94,120,93,.2); border-radius:999px; background:rgba(255,254,250,.66); color:#66766b; font-size:11px; text-decoration:none; }
+  .toolbar{ align-items:center; padding:0 0 14px; }
+  .seg{ gap:2px; padding:4px; border:1px solid rgba(86,111,80,.08); border-radius:13px; background:#e9ede3; }
+  .seg button{ padding:7px 12px; border-radius:10px; color:#758177; font-size:11px; }
+  .seg button.on{ color:#31583a; box-shadow:0 2px 7px rgba(42,65,42,.1); }
+  #dueBar{ margin:0 0 12px; padding:11px 14px; border-radius:15px; font-weight:600; }
+  #dueBar:not(.on){ background:#f7efdf; border-color:#eee0c2; }
+  .card{
+    padding:16px 17px 15px; margin-bottom:11px; border:1px solid rgba(61,82,58,.055);
+    border-radius:20px; background:var(--card);
+    box-shadow:0 3px 8px rgba(38,54,36,.035),0 12px 28px -20px rgba(38,54,36,.25);
+    transition:transform .16s ease, box-shadow .16s ease;
+  }
+  .card::before{ width:4px; border-radius:0 4px 4px 0; }
+  .card.l0{ --accent:#9eaa9d; } .card.l1{ --accent:#5a895f; }
+  .card.l2{ --accent:#c08b43; } .card.l3{ --accent:#bd6858; }
+  .name{ font-size:17px; font-weight:650; letter-spacing:.1px; }
+  .more{ width:34px; height:34px; border-radius:11px; background:#f5f6f0; color:#718073; }
+  .meta{ gap:0 12px; margin-top:5px; font-size:11px; }
+  .sub{ gap:0 12px; height:16px; margin-top:3px; font-size:10.5px; }
+  .days{ gap:8px; margin:10px 0 12px; }
+  .days .num{ font-size:39px; letter-spacing:-1.5px; }
+  .days .unit{ font-size:12px; }
+  .flag{ padding:1px 8px; border-radius:999px; font-size:10px; }
+  .waterrow{ gap:8px; }
+  .water{ height:43px; border-radius:13px; font-size:14px; letter-spacing:.2px; }
+  .water:not(.done){ box-shadow:0 5px 12px -7px var(--accent); }
+  .water.done{ background:#e9f0e6; color:#4c7452; }
+  .undo{ width:54px; height:43px; border-radius:13px; }
+  .actions{ gap:7px; margin-top:12px; }
+  .actions button{ height:36px; border-radius:11px; font-size:12px; }
+  .empty{ padding:82px 20px; border:1px dashed #d8dfd2; border-radius:22px; background:rgba(255,254,250,.65); }
+  main.grid{ gap:11px; }
+  main.grid .card{ padding:14px 12px 12px; }
+  main.grid .days{ margin:8px 0 10px; }
+  main.grid .days .num{ font-size:34px; }
+  main.grid .water{ height:41px; }
+  #bottomBar{
+    left:50%; right:auto; width:min(calc(100% - 40px),720px); transform:translateX(-50%);
+    bottom:calc(14px + env(safe-area-inset-bottom)); gap:10px; padding:9px;
+    border:1px solid rgba(225,229,217,.82); border-radius:22px;
+    background:rgba(250,250,245,.88); box-shadow:0 12px 35px rgba(37,53,37,.13);
+    backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  }
+  #addBtn{ height:48px; border-radius:15px; background:#355e3d; font-size:14px; box-shadow:0 7px 16px -10px #23452b; }
+  #aiBtn{ width:48px; height:48px; border:1px solid #e3e8dc; border-radius:15px; color:#527258; background:#fffefa; box-shadow:none; }
+  dialog{ border-radius:23px; box-shadow:0 24px 70px rgba(24,38,27,.2); }
+  dialog::backdrop{ background:rgba(26,39,29,.38); backdrop-filter:blur(3px); }
+  dialog h2{ font-size:18px; }
+  #dlgInput,#aiInput,#aiKeyInput,#aiExtraPrompt{ border-color:#e4e9df; background:#f8f9f4; }
+  .dlg-actions button{ border-radius:13px; }
+  .dlg-actions .primary{ background:#477a52; }
+  #aiDlg{ border-radius:22px; }
+  .ai-head{ padding:16px 18px; }
+  .msg .bubble{ padding:10px 13px; border-radius:15px; }
+  .msg.bot .bubble{ background:#f0f3eb; }
+  #aiForm{ padding:12px; }
+  #aiSend{ background:#477a52; }
+  button{ transition:transform .12s ease, filter .15s ease, background-color .15s ease; }
+  button:active{ filter:brightness(.97); }
+  button:focus-visible,input:focus-visible,textarea:focus-visible{ outline:3px solid rgba(71,122,82,.25); outline-offset:2px; }
+  @media (min-width:600px){ body{ padding-left:26px; padding-right:26px; } header{ padding-bottom:26px; } main:not(.grid) .card{ padding:18px 20px 17px; } }
+  @media (max-width:360px){ body{ padding-left:14px; padding-right:14px; } .seg button{ padding-left:8px; padding-right:8px; } h1{ font-size:24px; } .eyebrow{ letter-spacing:1.5px; } #bottomBar{ width:calc(100% - 28px); } }
+  @media (prefers-reduced-motion:reduce){ button,.card{ transition:none; } }
 </style>
 </head>
 <body>
 
 <!-- 顶部：标题、植物数量与备份入口 -->
 <header>
-  <h1>植物浇水</h1>
+  <div class="brand-copy">
+    <span class="eyebrow">A LITTLE CARE, EVERY DAY</span>
+    <h1>植物浇水</h1>
+    <p>给每一片新叶一点耐心</p>
+  </div>
   <div class="head-right">
     <span id="summary"></span>
     <button id="backupBtn" type="button">备份</button>
